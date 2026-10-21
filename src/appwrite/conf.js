@@ -1,6 +1,13 @@
 import config from "../Config/Config";
 import { Client, ID, TablesDB, Storage, Query, Permission, Role } from "appwrite";
 
+const postPermissions = (userId, status) => [
+    Permission.read(Role.user(userId)),
+    Permission.update(Role.user(userId)),
+    Permission.delete(Role.user(userId)),
+    ...(status === "active" ? [Permission.read(Role.any())] : []),
+]
+
 export class Service {
     client = new Client();
     tablesDB;
@@ -27,7 +34,8 @@ export class Service {
                     featuredImage,
                     status,
                     userId,
-                }
+                },
+                permissions: postPermissions(userId, status),
             });
         } catch (error) {
             console.error("Appwrite service :: createPost :: error", error);
@@ -46,7 +54,8 @@ export class Service {
                     featuredImage,
                     status,
                     userId,
-                }
+                },
+                permissions: postPermissions(userId, status),
             })
         } catch (error) {
             console.error("Appwrite service :: updatePost :: error", error);
@@ -98,19 +107,36 @@ export class Service {
 
     // file uplod service 
 
-    async uploadFile(file){
+    async uploadFile(file, userId, status){
         try {
-            return await this.bucket.createFile(
-                config.appwriteBucketId,
-                ID.unique(),
+            if (!userId) {
+                throw new Error("A signed-in user is required to upload a post image.")
+            }
+            return await this.bucket.createFile({
+                bucketId: config.appwriteBucketId,
+                fileId: ID.unique(),
                 file,
-                [Permission.read(Role.any())]
-            )
+                permissions: postPermissions(userId, status),
+            })
         } catch (error) {
             console.error("Appwrite service :: uploadFile :: error",error);
             throw error
         }
     }
+
+    async updateFilePermissions(fileId, userId, status){
+        try {
+            return await this.bucket.updateFile({
+                bucketId: config.appwriteBucketId,
+                fileId,
+                permissions: postPermissions(userId, status),
+            })
+        } catch (error) {
+            console.error("Appwrite service :: updateFilePermissions :: error", error);
+            throw error
+        }
+    }
+
     async deleteFile(fileId){
         try {
             await this.bucket.deleteFile(
@@ -125,10 +151,10 @@ export class Service {
     }
 
     getFileView(fileId){
-        return this.bucket.getFileView(
-            config.appwriteBucketId,
-            fileId
-        )
+        return this.bucket.getFileView({
+            bucketId: config.appwriteBucketId,
+            fileId,
+        })
     }
 }
 const service = new Service();

@@ -52,7 +52,7 @@ export default function Post() {
                     <img
                         src={appwriteService.getFileView(post.featuredImage)}
                         alt={post.title}
-                        className="rounded-xl"
+                        className="max-h-[70vh] w-full rounded-xl object-contain"
                     />
 
                     {isAuthor && (

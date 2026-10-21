@@ -25,9 +25,12 @@ function PostForm({post}) {
     const submit = async (data) => {
         setError('')
         let uploadedFileId
+        let postSaved = false
         try {
             const image = data.image?.[0]
-            const file = image ? await appwriteService.uploadFile(image) : null
+            const file = image
+                ? await appwriteService.uploadFile(image, post?.userId || userData?.$id, data.status)
+                : null
             uploadedFileId = file?.$id
 
             const postData = {
@@ -44,6 +47,14 @@ function PostForm({post}) {
                 : await appwriteService.createPost(postData)
 
             if (dbPost) {
+                postSaved = true
+                if (!uploadedFileId && post?.featuredImage) {
+                    await appwriteService.updateFilePermissions(
+                        post.featuredImage,
+                        post.userId,
+                        data.status
+                    )
+                }
                 if (uploadedFileId && post?.featuredImage) {
                     try {
                         await appwriteService.deleteFile(post.featuredImage)
@@ -61,7 +72,9 @@ function PostForm({post}) {
                     console.error('Unable to clean up the uploaded image:', cleanupError)
                 }
             }
-            setError(submitError.message || 'Unable to save this post. Please try again.')
+            setError(postSaved
+                ? 'Post saved, but its image permissions could not be updated. Please submit again to retry.'
+                : submitError.message || 'Unable to save this post. Please try again.')
         }
     }
 
@@ -112,7 +125,7 @@ function PostForm({post}) {
                         <img
                             src={appwriteService.getFileView(post.featuredImage)}
                             alt={post.title}
-                            className="rounded-lg"
+                            className="max-h-80 w-full rounded-lg object-contain"
                         />
                     </div>
                 )}

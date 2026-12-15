@@ -1,16 +1,20 @@
-# React + Vite
+# AppWrite BLOG 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Blog platfrom built using react js , Appwrite allowing users to create, manage, edit, and publish blog posts through a web interface.
 
-Currently, two official plugins are available:
+I built this project while learning React and exploring how a frontend application can be connected to a backend service. 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features 
 
-## React Compiler
+User authentication with signup and login using Appwrite.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Create, edit, and delete blog posts.
 
-## Expanding the ESLint configuration
+Upload and manage blog cover images using Appwrite Storage.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Write and format blog content using TinyMCE Rich Text Editor.
+
+Protected routes to restrict access to authenticated users.
+
+## Teach used 
+React.js , JavaScript , Appwrite , Redux Toolkit , Tailwind CSS , TinyMCE

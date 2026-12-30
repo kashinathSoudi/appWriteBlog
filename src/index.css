@@ -1,1 +1,127 @@
 @import "tailwindcss";
+
+@theme {
+  --color-cream: #faf6f0;
+  --color-parchment: #f2ece2;
+  --color-surface: #ffffff;
+  --color-terracotta: #c46d4e;
+  --color-terracotta-dark: #a9583b;
+  --color-sage: #5c6e58;
+  --color-sage-muted: #8e9484;
+  --color-ink: #2c2825;
+  --color-body: #57514c;
+  --color-muted: #7d756d;
+  --color-border-warm: #e5ddd2;
+
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--color-ink);
+  }
+}
+
+/* Editorial double horizontal rule inspired by print journals */
+.double-rule {
+  height: 5px;
+  border-top: 1.5px solid var(--color-sage-muted);
+  border-bottom: 1px solid var(--color-border-warm);
+}
+
+/* Typography for rich text blog post bodies */
+.browser-css {
+  color: var(--color-body);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+
+.browser-css h1,
+.browser-css h2,
+.browser-css h3,
+.browser-css h4 {
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+  margin-top: 1.75em;
+  margin-bottom: 0.6em;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.browser-css h1 { font-size: 2rem; }
+.browser-css h2 { font-size: 1.6rem; }
+.browser-css h3 { font-size: 1.3rem; }
+
+.browser-css p {
+  margin-bottom: 1.25em;
+}
+
+.browser-css a {
+  color: var(--color-terracotta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.browser-css a:hover {
+  color: var(--color-terracotta-dark);
+}
+
+.browser-css blockquote {
+  border-left: 3px solid var(--color-terracotta);
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  margin: 1.5em 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-ink);
+  background-color: var(--color-parchment);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.browser-css ul,
+.browser-css ol {
+  margin: 1em 0 1.25em 1.5em;
+}
+
+.browser-css ul { list-style-type: disc; }
+.browser-css ol { list-style-type: decimal; }
+
+.browser-css img {
+  border-radius: 0.75rem;
+  margin: 1.5em auto;
+  max-width: 100%;
+}
+
+.browser-css pre,
+.browser-css code {
+  background-color: var(--color-parchment);
+  border-radius: 0.375rem;
+  font-size: 0.92em;
+}
+
+.browser-css code {
+  padding: 0.15em 0.35em;
+}
+
+.browser-css pre {
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin: 1.25em 0;
+  border: 1px solid var(--color-border-warm);
+}

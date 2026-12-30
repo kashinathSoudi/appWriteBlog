@@ -1,14 +1,19 @@
 function Button({
     children,
     type = "button",
-    bgColor = 'bg-blue-600',
+    bgColor = 'bg-terracotta hover:bg-terracotta-dark',
     textColor = 'text-white',
     className = "",
     ...props
 }) {
     return (
-        <button type={type} className={`px-4 py-2 rounded-lg ${className} 
-        ${bgColor} ${textColor}`} {...props}>{children}</button>
+        <button
+            type={type}
+            className={`px-5 py-2.5 rounded-lg text-sm font-medium tracking-wider uppercase transition-colors duration-200 cursor-pointer ${bgColor} ${textColor} ${className}`}
+            {...props}
+        >
+            {children}
+        </button>
     )
 }
 

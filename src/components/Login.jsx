@@ -30,24 +30,24 @@ function Login() {
         }
     }
     return (
-        <div  className='flex items-center justify-center w-full'>
-            <div  className={`mx-auto w-full max-w-lg bg-gray-100 rounded-xl p-10 border border-black/10`}>
-                <div className="mb-2 flex justify-center">
-                    <span className="inline-block w-full max-w-25">
-                        <Logo width="100%" />
-                    </span>
+        <div className='flex items-center justify-center w-full py-12 px-4'>
+            <div className='mx-auto w-full max-w-lg bg-surface rounded-2xl p-8 sm:p-10 border border-border-warm shadow-sm'>
+                <div className="mb-4 flex justify-center">
+                    <Logo />
                 </div>
-                 <h2 className="text-center text-2xl font-bold leading-tight">Sign in to your account</h2>
-        <p className="mt-2 text-center text-base text-black/60">
+                <h2 className="font-serif text-center text-3xl font-semibold leading-tight text-ink">
+                    Sign in to your account
+                </h2>
+                <p className="mt-2 text-center text-sm text-body">
                     Don&apos;t have any account?&nbsp;
                     <Link
                         to="/signup"
-                        className="font-medium text-primary transition-all duration-200 hover:underline"
+                        className="font-medium text-terracotta transition-all duration-200 hover:underline"
                     >
                         Sign Up
                     </Link>
-        </p>
-        {error && <p role="alert" className="text-red-600 mt-8 text-center">{error}</p>}
+                </p>
+                {error && <p role="alert" className="text-terracotta-dark mt-6 text-center text-sm">{error}</p>}
         <form onSubmit = {handleSubmit(submitLogin)} className='mt-8'>
             <div className='space-y-5'>
             <Input

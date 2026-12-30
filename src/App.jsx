@@ -27,10 +27,10 @@ function App() {
   }, [dispatch])
 
   return !loading ? (
-    <div className='min-h-screen flex flex-wrap content-between bg-gray-400'>
-      <div className='w-full block'>
+    <div className='min-h-screen flex flex-col bg-cream text-ink'>
+      <div className='w-full flex-1 flex flex-col'>
         <Header/>
-        <main>
+        <main className='flex-1'>
           <Outlet/>
         </main>
         <Footer/>
